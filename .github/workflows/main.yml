@@ -1,0 +1,22 @@
+name: Grok AI
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Ce vrei să facă Grok?'
+        required: true
+
+jobs:
+  grok:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Grok CLI
+        run: curl -fsSL https://x.ai/cli/install.sh | bash && echo "$HOME/.grok/bin" >> $GITHUB_PATH
+
+      - name: Run Grok
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: grok -p "${{ github.event.inputs.task }}"
